@@ -1,0 +1,61 @@
+{
+  "format": "obd-adapter",
+  "version": 1,
+  "eintraege": [
+    {
+      "id": "obdlink-ex",
+      "name": "OBDLink EX",
+      "hersteller": "OBDLink (ScanTool.net)",
+      "transport": "usb",
+      "empfohlen": true,
+      "klon": false,
+      "s1": true,
+      "s2_uds": true,
+      "text": {
+        "de": "Empfohlen für die Werkstatt: Kabelverbindung über USB, kein Koppeln, stabile Verbindung auch bei langen Antworten. Für Fahrzeuge mit CAN, auch für die Herstellerdiagnose (UDS).",
+        "en": "Recommended for the workshop: wired USB link, no pairing, stable even with long replies. For CAN vehicles, also for manufacturer diagnostics (UDS)."
+      },
+      "hinweise": [
+        { "de": "Am PC erscheint der Adapter als serielle Schnittstelle (COM-Anschluss); fehlt sie, fehlt meist der Treiber.", "en": "On the PC the adapter shows up as a serial port (COM port); if it is missing the driver is usually missing." }
+      ]
+    },
+    {
+      "id": "vlinker-mc-plus",
+      "name": "vLinker MC+",
+      "hersteller": "vLinker (Vgate)",
+      "transport": "ble",
+      "empfohlen": true,
+      "klon": false,
+      "s1": true,
+      "s2_uds": true,
+      "text": {
+        "de": "Empfohlen, wenn kein Kabel gewünscht ist: Bluetooth Low Energy, zum Handy und zum PC. Für CAN-Fahrzeuge, auch für die Herstellerdiagnose (UDS).",
+        "en": "Recommended when no cable is wanted: Bluetooth Low Energy, to phone and PC. For CAN vehicles, also for manufacturer diagnostics (UDS)."
+      },
+      "hinweise": [
+        { "de": "Bluetooth muss am PC eingeschaltet sein; Antworten kommen in kleinen Stücken, das übernimmt die Leitung.", "en": "Bluetooth must be on at the PC; replies arrive in small pieces, the line handles that." }
+      ]
+    },
+    {
+      "id": "elm327-klon",
+      "name": "ELM327 (billiger Nachbau)",
+      "hersteller": "unbekannt",
+      "transport": "ble",
+      "empfohlen": false,
+      "klon": true,
+      "s1": true,
+      "s2_uds": false,
+      "text": {
+        "de": "Billige Nachbauten melden sich oft als „ELM327 v1.5“ und können weniger, als sie versprechen. Für einen einfachen Fehlerspeicher oft ausreichend, für eine Werkstatt nicht zu empfehlen.",
+        "en": "Cheap copies often report themselves as “ELM327 v1.5” and can do less than they promise. Often enough for a simple fault memory, not recommended for a workshop."
+      },
+      "eigenheiten": [
+        { "id": "version-luegt", "de": "Meldet „v2.1“ oder „v2.2“, ist aber ein Nachbau mit altem Befehlssatz: neuere AT-Befehle werden mit „?“ beantwortet.", "en": "Reports “v2.1” or “v2.2” but is a copy with the old command set: newer AT commands are answered with “?”." },
+        { "id": "kein-mehrfachbild", "de": "Lange Antworten (mehrere CAN-Bilder, ISO-TP) kommen oft unvollständig oder gar nicht; die Herstellerdiagnose ist damit nicht verlässlich.", "en": "Long replies (several CAN frames, ISO-TP) often arrive incomplete or not at all; manufacturer diagnostics is not reliable with it." },
+        { "id": "langsam-startet", "de": "Braucht nach dem Einstecken oder Zurücksetzen länger, bis es antwortet; die erste Abfrage dann ruhig wiederholen.", "en": "Takes longer to answer after plugging in or a reset; simply repeat the first query." },
+        { "id": "trennt-bei-last", "de": "Bricht bei schneller Live-Abfrage gern die Verbindung ab; den Live-Takt dann verlängern.", "en": "Likes to drop the link during fast live queries; lengthen the live interval then." },
+        { "id": "spannung-ungenau", "de": "Die gemessene Bordspannung (AT RV) weicht oft um einige Zehntel Volt ab; als Hinweis lesen, nicht als Messwert.", "en": "The measured supply voltage (AT RV) often deviates by a few tenths of a volt; read it as a hint, not a measurement." }
+      ]
+    }
+  ]
+}

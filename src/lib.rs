@@ -1,83 +1,68 @@
-//! OBD-II-Fahrzeugdiagnose: Fehlercodes, Live-Daten und Prüfpläne aus gemeinsam gepflegtem Wissen, für Werkstatt, Mensch und KI.
+//! OBD-II-Fahrzeugdiagnose: Fehlercodes, Live-Daten und Prüfpläne aus gemeinsam gepflegtem Wissen, für Werkstatt,
+//! Mensch und KI.
 //!
 //! Gebaut mit dem JHMOD-SDK (Crate `jhmod-modul`, Fassung 5):
 //!
 //!   cargo test
 //!   cargo build --release --target wasm32-unknown-unknown
+//!
+//! Aufbau: alles Wissen steht als Daten unter `daten/` (CC BY 4.0), der Code ist klein.
+//!
+//! | Baustein | Aufgabe |
+//! |---|---|
+//! | [`formel`] | rechnet die Formeln der Messwerte, ohne Skriptausführung |
+//! | [`schichten`] | Werk → Gemeinschaft → Werkstatt, die obere gewinnt |
+//! | [`grenzen`] | Grenzen und ihr Rahmen aus `daten/grenzen.json` |
+//! | [`adapter`] | empfohlene Adapter und Eigenheiten von Nachbauten |
 
-use jhmod_modul::ansicht::{hinweis, knopf, text, Ansicht, Ton};
-use jhmod_modul::{jhmod_ki, jhmod_modul, json, werkzeug, Antwort, Ereignis, Modul};
+use jhmod_modul::ansicht::{hinweis, text, Ansicht, Ton};
+use jhmod_modul::{jhmod_modul, Ereignis, Modul};
 
-// KI-Karte: wann und wie eine KI das Modul nutzt (jhmod.json, Feld ki, und ki.md).
-// Die Anleitung reist im .wasm mit; sie gibt keine Rechte.
-jhmod_ki!("../ki.md");
+pub mod adapter;
+pub mod formel;
+pub mod grenzen;
+pub mod schichten;
 
-/// Zustand des Moduls. Er bleibt ueber alle Ereignisse einer Sitzung erhalten.
+/// Zustand des Moduls. Er bleibt über alle Ereignisse einer Sitzung erhalten.
 #[derive(Debug, Default)]
-pub struct MeinModul {
-    klicks: u32,
-    meldung: Option<(Ton, String)>,
-}
+pub struct Obd;
 
-impl Modul for MeinModul {
-    fn ereignis(&mut self, e: Ereignis) {
-        match e {
-            Ereignis::Knopf { id } if id == "klick" => self.klicks += 1,
-            Ereignis::Knopf { id } if id == "laden" => {
-                // Werkzeugname und Argumente legt der Host fest; ein Modul darf
-                // nur rufen, was ihm freigegeben ist.
-                self.meldung = Some(match werkzeug("beispiel_stand", &json!({})) {
-                    Antwort::Ok(v) => (Ton::Ok, v.to_string()),
-                    Antwort::Abgewiesen { message, next, .. } => {
-                        (Ton::Warnung, next.map_or(message.clone(), |n| format!("{message} — {n}")))
-                    }
-                    Antwort::Fehler(f) => (Ton::Fehler, f),
-                });
-            }
-            _ => {}
-        }
+impl Modul for Obd {
+    fn ereignis(&mut self, _e: Ereignis) {
+        // Werkzeuge und Ansicht der Buchten kommen mit den nächsten Paketen; unbekannte Ereignisse werden ignoriert.
     }
 
     fn ansicht(&self) -> Ansicht {
-        let mut a = Ansicht::neu("jhmod-obd");
-        a.leiste.push(knopf("klick", "Klick").haupt().wert());
-        a.leiste.push(knopf("laden", "Laden").wert());
-        if let Some((ton, t)) = &self.meldung {
-            a.inhalt.push(hinweis(t.clone(), *ton, None));
+        let mut a = Ansicht::neu("OBD-Diagnose");
+        a.inhalt.push(hinweis(
+            "Noch kein Adapter angeschlossen. Schließe einen Adapter an das Auto an; empfohlen sind:",
+            Ton::Info,
+            None,
+        ));
+        for ad in adapter::empfohlen() {
+            a.inhalt.push(text(format!("• {}", ad.name), Ton::Normal));
         }
-        a.inhalt.push(text(format!("{} Klicks", self.klicks), Ton::Normal));
         a
     }
 }
 
-jhmod_modul!(MeinModul, MeinModul::default(), abi = 4);
+jhmod_modul!(Obd, Obd, abi = 5);
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use jhmod_modul::ersatz;
 
     #[test]
-    fn klick_zaehlt() {
-        let mut m = MeinModul::default();
+    fn leere_ansicht_nennt_den_naechsten_schritt() {
+        let j = Obd.ansicht().json();
+        assert!(j.contains("Adapter"));
+        assert!(j.contains("OBDLink EX") && j.contains("vLinker MC+"));
+    }
+
+    #[test]
+    fn unbekanntes_ereignis_wird_ignoriert() {
+        let mut m = Obd;
         m.ereignis(Ereignis::Start);
-        m.ereignis(Ereignis::Knopf { id: "klick".into() });
-        assert!(m.ansicht().json().contains("1 Klicks"));
-    }
-
-    #[test]
-    fn ki_karte_gueltig() {
-        let befunde = jhmod_modul::ki::pruefen_json(include_str!("../jhmod.json"), Some(include_bytes!("../ki.md")));
-        assert!(befunde.is_empty(), "{befunde:?}");
-    }
-
-    #[test]
-    fn abweisung_wird_gezeigt() {
-        ersatz::setzen(
-            |_, _| json!({ "ok": false, "code": "gesperrt", "message": "Gesperrt", "next": "Freigabe anfragen" }),
-        );
-        let mut m = MeinModul::default();
-        m.ereignis(Ereignis::Knopf { id: "laden".into() });
-        assert!(m.ansicht().json().contains("Gesperrt — Freigabe anfragen"));
+        m.ereignis(Ereignis::Takt);
     }
 }

@@ -1,0 +1,21 @@
+Lizenz der Daten / License of the data
+
+Alle Dateien unter daten/ (Messwerte, Fehlercodes, Prüfwissen, Adapter, Grenzen, Marken, Schemas) stehen unter der
+Lizenz Creative Commons Namensnennung 4.0 International (CC BY 4.0):
+Creative Commons Attribution 4.0 International (CC BY 4.0).
+
+  Volltext / full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+  Kurzfassung / human-readable summary: https://creativecommons.org/licenses/by/4.0/deed.de
+
+Du darfst die Daten teilen und bearbeiten, auch kommerziell, wenn du die Urheber der jhmod-obd-Daten nennst
+("jhmod-obd-Mitwirkende, CC BY 4.0"), einen Link zur Lizenz angibst und Änderungen kenntlich machst.
+You may share and adapt the data, also commercially, if you give credit ("jhmod-obd contributors, CC BY 4.0"),
+link to the license and indicate changes.
+
+Wer Daten beiträgt, bestätigt, dass er sie in eigenen Worten geschrieben, selbst gemessen oder aus frei lizenzierter
+Quelle übernommen hat (siehe AGENTS.md, Abschnitt "Wissen beitragen"), und gibt sie unter CC BY 4.0 frei.
+Contributors confirm they wrote the data in their own words, measured it themselves or took it from a freely licensed
+source, and release it under CC BY 4.0.
+
+Der Code (src/, tests/) steht unter MIT oder Apache-2.0, nach Wahl (LICENSE-MIT, LICENSE-APACHE).
+The code (src/, tests/) is licensed under MIT or Apache-2.0, at your option.

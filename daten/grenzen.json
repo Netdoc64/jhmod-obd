@@ -1,0 +1,94 @@
+{
+  "format": "obd-grenzen",
+  "version": 1,
+  "eintraege": [
+    {
+      "name": "akten_max",
+      "wert": 200,
+      "min": 10,
+      "max": 1000,
+      "einheit": "Akten",
+      "text": { "de": "Wie viele Fahrzeugakten das Modul höchstens führt. Ist die Grenze erreicht, fragt das Modul vor dem Anlegen einer neuen Akte, welche alte weg darf.", "en": "How many vehicle files the module keeps at most. At the limit the module asks which old one may go before it creates a new one." }
+    },
+    {
+      "name": "akten_aufbewahrung_tage",
+      "wert": 730,
+      "min": 30,
+      "max": 3650,
+      "einheit": "Tage",
+      "text": { "de": "Wie lange eine Akte ohne neuen Besuch liegen bleibt. Danach schlägt das Modul das Löschen vor; gelöscht wird nur auf Wunsch des Menschen.", "en": "How long a file stays without a new visit. After that the module only proposes deleting it; only a human deletes." }
+    },
+    {
+      "name": "akte_scans_max",
+      "wert": 50,
+      "min": 5,
+      "max": 200,
+      "einheit": "Scans",
+      "text": { "de": "Wie viele Scans je Akte erhalten bleiben. Danach fällt der älteste weg, die Vergleichsbasis (letzter Besuch) bleibt.", "en": "How many scans are kept per file. After that the oldest drops out; the baseline of the last visit stays." }
+    },
+    {
+      "name": "akte_notiz_zeichen_max",
+      "wert": 2000,
+      "min": 100,
+      "max": 8000,
+      "einheit": "Zeichen",
+      "text": { "de": "Längste Notiz in einer Akte.", "en": "Longest note in a file." }
+    },
+    {
+      "name": "abfragen_je_ereignis_max",
+      "wert": 30,
+      "min": 1,
+      "max": 40,
+      "einheit": "Rufe",
+      "text": { "de": "Wie viele Adapter-Abfragen das Modul in einem Ereignis stellt. Der Host erlaubt höchstens 40 Werkzeugrufe je Ereignis; mehr verteilt das Modul auf weitere Ereignisse.", "en": "How many adapter queries the module makes in one event. The host allows at most 40 tool calls per event; the module spreads more over further events." }
+    },
+    {
+      "name": "abfrage_pause_ms",
+      "wert": 50,
+      "min": 0,
+      "max": 2000,
+      "einheit": "ms",
+      "text": { "de": "Pause zwischen zwei Abfragen an dasselbe Steuergerät, damit ein schwacher Adapter nicht verschluckt.", "en": "Pause between two queries to the same control unit so a weak adapter does not choke." }
+    },
+    {
+      "name": "live_takt_ms",
+      "wert": 1000,
+      "min": 250,
+      "max": 10000,
+      "einheit": "ms",
+      "text": { "de": "Abstand der Live-Messungen. Kürzer belastet den Bus und viele Adapter stärker.", "en": "Interval of live readings. Shorter loads the bus and many adapters harder." }
+    },
+    {
+      "name": "live_werte_max",
+      "wert": 8,
+      "min": 1,
+      "max": 16,
+      "einheit": "Werte",
+      "text": { "de": "Wie viele Messwerte gleichzeitig live gelesen werden.", "en": "How many readings are read live at once." }
+    },
+    {
+      "name": "live_dauer_s_max",
+      "wert": 600,
+      "min": 10,
+      "max": 3600,
+      "einheit": "Sekunden",
+      "text": { "de": "Wie lange eine Live-Sitzung höchstens läuft, bevor sie anhält und nachfragt.", "en": "How long a live session runs at most before it stops and asks." }
+    },
+    {
+      "name": "steuergeraete_je_scan_max",
+      "wert": 40,
+      "min": 1,
+      "max": 100,
+      "einheit": "Steuergeräte",
+      "text": { "de": "Wie viele Steuergeräte ein Voll-Scan (Herstellerdiagnose) höchstens befragt.", "en": "How many control units a full scan (manufacturer diagnostics) queries at most." }
+    },
+    {
+      "name": "pruefplan_schritte_max",
+      "wert": 30,
+      "min": 5,
+      "max": 100,
+      "einheit": "Schritte",
+      "text": { "de": "Wie viele Schritte ein Prüfplan höchstens zeigt.", "en": "How many steps an inspection plan shows at most." }
+    }
+  ]
+}

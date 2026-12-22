@@ -1,0 +1,54 @@
+{
+  "format": "obd-pids",
+  "version": 1,
+  "eintraege": [
+    {
+      "pid": "0C",
+      "name": { "de": "Motordrehzahl", "en": "Engine speed" },
+      "bytes": 2,
+      "art": "wert",
+      "formel": "(A*256+B)/4",
+      "einheit": "1/min",
+      "min": 0,
+      "max": 16383.75,
+      "beispiel": { "bytes": [26, 248], "erwartet": 1726 }
+    },
+    {
+      "pid": "05",
+      "name": { "de": "Kühlmitteltemperatur", "en": "Coolant temperature" },
+      "bytes": 1,
+      "art": "wert",
+      "formel": "A-40",
+      "einheit": "°C",
+      "min": -40,
+      "max": 215,
+      "beispiel": { "bytes": [123], "erwartet": 83 }
+    },
+    {
+      "pid": "04",
+      "name": { "de": "Berechnete Motorlast", "en": "Calculated engine load" },
+      "bytes": 1,
+      "art": "wert",
+      "formel": "A*100/255",
+      "einheit": "%",
+      "beispiel": { "bytes": [255], "erwartet": 100 }
+    },
+    {
+      "pid": "06",
+      "name": { "de": "Kurzzeit-Gemischkorrektur, Bank 1", "en": "Short-term fuel trim, bank 1" },
+      "bytes": 1,
+      "art": "wert",
+      "formel": "(A-128)*100/128",
+      "einheit": "%",
+      "beispiel": { "bytes": [64], "erwartet": -50 }
+    },
+    {
+      "pid": "01",
+      "name": { "de": "Zustand seit dem Löschen", "en": "Status since clearing" },
+      "bytes": 4,
+      "art": "bits",
+      "formel": "(A >> 7) & 1",
+      "beispiel": { "bytes": [129, 0, 0, 0], "erwartet": 1 }
+    }
+  ]
+}

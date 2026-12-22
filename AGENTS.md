@@ -806,6 +806,73 @@ Adresse. Ohne neue Rechte kann so ein Update ohne Menschen hinausgehen. Immer an
 | PR ist grün und merged trotzdem nicht | ein verlangter Check kommt nie: Job umbenannt, oder Ruleset des Prüfnetzes ohne installierte App | Abschnitt „Auf GitHub und geprüft mergen“; das Ruleset ändert der Mensch unter Settings → Rules |
 | Test meldet „kein Ersatz gesetzt“ | Werkzeugruf im Test ohne `ersatz::setzen` | Antwort mit `jhmod_modul::ersatz::setzen` vorgeben |
 
+## Wissen beitragen
+
+Dieses Repo ist ein gemeinsam gepflegtes Wissen über Fahrzeugdiagnose. Der Code ist klein; das Wissen steht als Daten unter
+`daten/` und wird per PR ergänzt. Wer ergänzt, ändert **eine Datei** und schreibt keinen Code.
+
+**Lizenz.** Daten: CC BY 4.0 (`LICENSE-DATEN`). Code: MIT oder Apache-2.0.
+
+**Nur das darf hinein:**
+
+| Erlaubt | Verboten |
+|---|---|
+| Eigene Worte: Texte selbst formuliert | Texte aus SAE- oder ISO-Normen, auch umformuliert nah am Original |
+| Eigene Messungen (Live-Werte, Prüfergebnisse, die du selbst gemessen hast) | Herstellerhandbücher, Reparaturleitfäden, Werkstattportale |
+| Frei lizenziertes Wissen (CC0, CC BY, gemeinfrei), mit Quelle im PR-Text | Daten aus Kaufsoftware oder deren Datenbanken |
+| | Daten aus GPL-Projekten wie OBDium, auch gekürzt oder übersetzt |
+| | VINs, Kennzeichen, Kundennamen, Orte, Fahrzeugdaten echter Kunden |
+
+Im Zweifel nicht eintragen und im PR-Text fragen. Feld `quelle` (`eigene-worte`, `eigene-messung`, `frei-lizenziert`) sagt, woher ein
+Eintrag kommt; bei `frei-lizenziert` nennt der PR-Text die Quelle und ihre Lizenz.
+
+**Schichten.** Das Modul liest Wissen in drei Schichten, die obere gewinnt (`src/schichten.rs`): Werk (`daten/` in diesem Repo, im
+Modul eingebettet), Gemeinschaft (neuere Daten aus diesem Repo) und Werkstatt (`%USERPROFILE%/fp-jihad/obd/` auf dem Rechner der
+Werkstatt). Je Schlüssel gilt der ganze Eintrag der obersten Schicht. Ein Beitrag hierher ist Werk; die Werkstatt-Schicht ist die
+Vorstufe dafür.
+
+**Wo was steht.** Jede Datei trägt `format` und `version`. Das Schema liegt unter `daten/schema/<typ>.json` (Format `obd-<typ>`);
+`cargo test` prüft jede Datei unter `daten/` dagegen, auch auf doppelte Schlüssel.
+
+| Ich will … | Datei (Format) | Pflichtfelder |
+|---|---|---|
+| einen Fehlercode erklären | `daten/fehlercodes/*.json` (`obd-fehlercodes`) | `code`, `text.de`, `text.en` |
+| einen Messwert (PID) ergänzen | `daten/pids/*.json` (`obd-pids`) | `pid`, `name`, `bytes`, `art`, bei `wert` `formel` und `einheit` |
+| eine Prüfreihenfolge zu einem Code | `daten/pruefwissen/*.json` (`obd-pruefwissen`) | `code`, `bestaetigt`, `schritte` |
+| einen Adapter beschreiben | `daten/adapter.json` (`obd-adapter`) | `id`, `name`, `transport`, `empfohlen`, `klon`, `s1`, `s2_uds`, `text` |
+| eine Marke aufnehmen | `daten/marken/*.json` (`obd-marken`) | `id`, `name`, `wmi`, `s2` |
+| eine Grenze ändern | `daten/grenzen.json` (`obd-grenzen`) | `name`, `wert`, `min`, `max`, `einheit`, `text` |
+
+**Beispiel 1: einen Fehlercode eintragen.** Eine Zeile in `eintraege`, Text in beiden Sprachen, in eigenen Worten:
+
+```json
+{ "code": "P0171", "text": { "de": "Gemisch Bank 1 zu mager", "en": "Mixture bank 1 too lean" }, "system": "antrieb", "quelle": "eigene-worte" }
+```
+
+**Beispiel 2: einen Messwert mit Formel eintragen.** Die Formel rechnet mit den Antwortbytes `A`, `B`, … (`A` ist das erste Datenbyte).
+Erlaubt sind `+ - * / %`, Klammern, `& | ^ << >>` und Zahlen (`12`, `0.25`, `0x1F`); sonst nichts (`src/formel.rs`, keine
+Skriptausführung). **Gib immer ein `beispiel` an**: der Test rechnet es nach und fällt durch, wenn die Formel etwas anderes ergibt.
+
+```json
+{ "pid": "0C", "name": { "de": "Motordrehzahl", "en": "Engine speed" }, "bytes": 2, "art": "wert",
+  "formel": "(A*256+B)/4", "einheit": "1/min", "beispiel": { "bytes": [26, 248], "erwartet": 1726 } }
+```
+
+**Beispiel 3: eine Prüfreihenfolge eintragen.** Schritte von 1 an, **wahrscheinlich und billig zuerst**. Je Schritt: was, womit, wie lange
+(`dauer_min`), was es kostet (`kosten_eur`) und warum. `bestaetigt` ist die Zahl der Werkstätten, die den Ablauf im Feld bestätigt haben;
+ein neuer Eintrag beginnt mit `0`, den Zähler erhöht nur ein Beitrag mit geteiltem, anonymem Ergebnis (`obd_teilen`).
+
+```json
+{ "code": "P0171", "bestaetigt": 0, "quelle": "eigene-worte", "schritte": [
+  { "nr": 1, "was": { "de": "Ansaugschläuche auf Risse ansehen", "en": "Look at intake hoses for cracks" },
+    "werkzeug": { "de": "Augen, Taschenlampe", "en": "Eyes, flashlight" }, "dauer_min": 10, "kosten_eur": 0,
+    "warum": { "de": "Falschluft ist häufig und kostet nichts zu prüfen.", "en": "False air is common and costs nothing to check." } } ] }
+```
+
+**Vor dem PR.** `cargo test` ausführen. Der PR-Text sagt, was ergänzt wird und woher das Wissen kommt, und trägt als letzte Zeile
+`<!-- jhmod-autor-ki: … -->` (siehe „Auf GitHub und geprüft mergen“); Menschen ohne KI lassen die Zeile weg. Einen neuen Dateityp
+führst du nur mit eigenem Schema unter `daten/schema/` ein.
+
 ## Was du dem Menschen am Ende sagst
 
 - was das Modul kann und was nicht (in Alltagssprache);
