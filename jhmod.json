@@ -1,0 +1,18 @@
+{
+  "format": "jhmod-paket",
+  "version": 1,
+  "id": "obd",
+  "fassung": "0.1.0",
+  "abi": 4,
+  "titel": "OBD-Diagnose",
+  "beschreibung": "OBD-II-Fahrzeugdiagnose: Fehlercodes, Live-Daten und Prüfpläne aus gemeinsam gepflegtem Wissen, für Werkstatt, Mensch und KI.",
+  "werkzeuge": ["beispiel_stand"],
+  "origins": [],
+  "job": { "klasse": "kurz" },
+  "bedarf": { "arbeitsspeicher_mb": 16, "platte_mb": 1, "cpu_kerne": 0, "netz_mb_tag": 0 },
+  "ki": {
+    "wann": "Klicks zaehlen und den Stand des Beispiels nachsehen.",
+    "anleitung": "ki.md",
+    "werkzeuge": ["beispiel_stand"]
+  }
+}

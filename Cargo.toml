@@ -1,0 +1,24 @@
+[package]
+name = "jhmod-obd"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "OBD-II-Fahrzeugdiagnose: Fehlercodes, Live-Daten und Prüfpläne aus gemeinsam gepflegtem Wissen, für Werkstatt, Mensch und KI."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# Hauptversion = Modul-ABI des SDK. "5" heisst: jede 5.y.z, nie 6. Die Crate kommt aus dem Repo des SDK, solange sie
+# nicht auf crates.io liegt; Cargo.lock haelt den Stand fest (einchecken).
+jhmod-modul = { git = "https://github.com/Netdoc64/jhmod-sdk", version = "5" }
+
+# Eigenstaendig, auch wenn der Ordner in einem anderen Workspace liegt.
+[workspace]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
