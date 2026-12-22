@@ -1,0 +1,24 @@
+{
+  "format": "obd-fehlercodes",
+  "version": 1,
+  "eintraege": [
+    {
+      "code": "P0300",
+      "text": { "de": "Zufällige Zündaussetzer erkannt", "en": "Random misfires detected" },
+      "system": "antrieb",
+      "quelle": "eigene-worte"
+    },
+    {
+      "code": "P0171",
+      "text": { "de": "Gemisch Bank 1 zu mager", "en": "Mixture bank 1 too lean" },
+      "system": "antrieb",
+      "quelle": "eigene-worte"
+    },
+    {
+      "code": "U0100",
+      "text": { "de": "Keine Verbindung zum Motorsteuergerät", "en": "No link to the engine control unit" },
+      "system": "netz",
+      "quelle": "eigene-worte"
+    }
+  ]
+}

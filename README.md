@@ -2,7 +2,7 @@
 
 OBD-II-Fahrzeugdiagnose: Fehlercodes, Live-Daten und Prüfpläne aus gemeinsam gepflegtem Wissen, für Werkstatt, Mensch und KI.
 
-Ein JHMOD-Modul für ABI 4 (`abi` in `jhmod.json`, dieselbe Zahl wie in `src/lib.rs`), gebaut mit der Crate
+Ein JHMOD-Modul für ABI 5 (`abi` in `jhmod.json`, dieselbe Zahl wie in `src/lib.rs`), gebaut mit der Crate
 `jhmod-modul` 5 aus dem [JHMOD-SDK](https://github.com/Netdoc64/jhmod-sdk).
 
 ## Mit einer KI bauen
@@ -36,3 +36,10 @@ Ein Modul hat kein eigenes Netz und keine Dateien. Daten holt es über `werkzeug
 (nur `https`), und nur über die Werkzeuge und Origins, die `jhmod.json` beantragt und ein Mensch am Host freigibt.
 Mehr dazu in `AGENTS.md`. Rechen- und Speicherbudget, Rufe je Ereignis und die Größe der Ansicht sind
 begrenzt; die Werte stehen im Vertrag des SDK (`vertrag.json`).
+
+## Wissen beitragen
+
+Das Wissen (Fehlercodes, Messwerte, Prüfreihenfolgen, Adapter) steht als Daten unter `daten/` (CC BY 4.0, siehe `LICENSE-DATEN`);
+der Code ist MIT oder Apache-2.0. Eine Zeile ergänzen und `cargo test` laufen lassen genügt. Nur eigene Worte, eigene Messungen
+oder frei lizenziertes Wissen, nie aus Normtexten, Handbüchern, Kaufsoftware oder GPL-Projekten: `AGENTS.md`, Abschnitt
+„Wissen beitragen“.

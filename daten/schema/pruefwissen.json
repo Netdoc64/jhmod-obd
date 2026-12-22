@@ -1,0 +1,44 @@
+{
+  "titel": "obd-pruefwissen: Prüfreihenfolge je Fehlercode",
+  "type": "object",
+  "required": ["format", "version", "eintraege"],
+  "additionalProperties": false,
+  "properties": {
+    "format": { "enum": ["obd-pruefwissen"] },
+    "version": { "type": "integer", "minimum": 1 },
+    "eintraege": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["code", "bestaetigt", "schritte"],
+        "additionalProperties": false,
+        "properties": {
+          "code": { "type": "string", "minLength": 3, "maxLength": 12 },
+          "marken": { "type": "array", "items": { "type": "string", "minLength": 2, "maxLength": 32 } },
+          "bestaetigt": { "type": "integer", "minimum": 0 },
+          "quelle": { "enum": ["eigene-worte", "eigene-messung", "frei-lizenziert"] },
+          "schritte": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 30,
+            "items": {
+              "type": "object",
+              "required": ["nr", "was", "werkzeug", "dauer_min", "kosten_eur", "warum"],
+              "additionalProperties": false,
+              "properties": {
+                "nr": { "type": "integer", "minimum": 1 },
+                "was": { "type": "object", "required": ["de", "en"], "additionalProperties": false, "properties": { "de": { "type": "string", "minLength": 5, "maxLength": 300 }, "en": { "type": "string", "minLength": 5, "maxLength": 300 } } },
+                "werkzeug": { "type": "object", "required": ["de", "en"], "additionalProperties": false, "properties": { "de": { "type": "string", "minLength": 2, "maxLength": 120 }, "en": { "type": "string", "minLength": 2, "maxLength": 120 } } },
+                "dauer_min": { "type": "number", "minimum": 0 },
+                "kosten_eur": { "type": "number", "minimum": 0 },
+                "wahrscheinlichkeit": { "type": "number", "minimum": 0, "maximum": 1 },
+                "warum": { "type": "object", "required": ["de", "en"], "additionalProperties": false, "properties": { "de": { "type": "string", "minLength": 5, "maxLength": 400 }, "en": { "type": "string", "minLength": 5, "maxLength": 400 } } }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

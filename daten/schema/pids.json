@@ -1,0 +1,40 @@
+{
+  "titel": "obd-pids: Messwerte (PIDs) mit Formel",
+  "type": "object",
+  "required": ["format", "version", "eintraege"],
+  "additionalProperties": false,
+  "properties": {
+    "format": { "enum": ["obd-pids"] },
+    "version": { "type": "integer", "minimum": 1 },
+    "eintraege": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["pid", "name", "bytes", "art"],
+        "additionalProperties": false,
+        "properties": {
+          "pid": { "type": "string", "minLength": 2, "maxLength": 4, "hinweis": "hex, großgeschrieben, z. B. 0C" },
+          "modus": { "enum": ["01", "09"] },
+          "name": { "type": "object", "required": ["de", "en"], "properties": { "de": { "type": "string", "minLength": 2, "maxLength": 80 }, "en": { "type": "string", "minLength": 2, "maxLength": 80 } }, "additionalProperties": false },
+          "bytes": { "type": "integer", "minimum": 0, "maximum": 8 },
+          "art": { "enum": ["wert", "bits", "text"] },
+          "formel": { "type": "string", "minLength": 1, "maxLength": 200 },
+          "einheit": { "type": "string", "maxLength": 16 },
+          "min": { "type": "number" },
+          "max": { "type": "number" },
+          "beispiel": {
+            "type": "object",
+            "required": ["bytes", "erwartet"],
+            "additionalProperties": false,
+            "properties": {
+              "bytes": { "type": "array", "minItems": 1, "maxItems": 8, "items": { "type": "integer", "minimum": 0, "maximum": 255 } },
+              "erwartet": { "type": "number" }
+            }
+          },
+          "quelle": { "enum": ["eigene-worte", "eigene-messung", "frei-lizenziert"] }
+        }
+      }
+    }
+  }
+}

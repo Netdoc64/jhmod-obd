@@ -1,0 +1,30 @@
+{
+  "format": "obd-pruefwissen",
+  "version": 1,
+  "eintraege": [
+    {
+      "code": "P0171",
+      "bestaetigt": 0,
+      "quelle": "eigene-worte",
+      "schritte": [
+        {
+          "nr": 1,
+          "was": { "de": "Ansaugschläuche und Anschlüsse auf Risse und lose Stellen ansehen", "en": "Look at intake hoses and joints for cracks and loose spots" },
+          "werkzeug": { "de": "Augen, Taschenlampe", "en": "Eyes, flashlight" },
+          "dauer_min": 10,
+          "kosten_eur": 0,
+          "wahrscheinlichkeit": 0.3,
+          "warum": { "de": "Falschluft ist die häufigste Ursache und kostet nichts zu prüfen.", "en": "False air is the most common cause and costs nothing to check." }
+        },
+        {
+          "nr": 2,
+          "was": { "de": "Luftmassenmesser mit Live-Werten im Leerlauf beurteilen", "en": "Judge the mass air flow sensor with live values at idle" },
+          "werkzeug": { "de": "Diagnoseadapter", "en": "Diagnostic adapter" },
+          "dauer_min": 15,
+          "kosten_eur": 0,
+          "warum": { "de": "Ein verschmutzter Messer täuscht eine zu magere Mischung vor.", "en": "A dirty sensor fakes a lean mixture." }
+        }
+      ]
+    }
+  ]
+}

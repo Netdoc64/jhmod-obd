@@ -1,0 +1,8 @@
+{
+  "format": "obd-marken",
+  "version": 1,
+  "eintraege": [
+    { "id": "beispielmarke", "name": "Beispielmarke", "gruppe": "Beispielkonzern", "wmi": ["XXA", "XXB"], "s2": "uds-can", "daten": "beispiel" },
+    { "id": "andere-marke", "name": "Andere Marke", "wmi": ["XXC"], "s2": "keine" }
+  ]
+}
