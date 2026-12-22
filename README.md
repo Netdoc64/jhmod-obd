@@ -1,5 +1,7 @@
 # jhmod-obd
 
+<!-- codemap:kosten -->[![KI-Kosten](https://github.com/Netdoc64/jhmod-obd/raw/zaehler/kosten.svg)](https://github.com/Netdoc64/jhmod-obd/blob/zaehler/kosten.json)
+
 OBD-II-Fahrzeugdiagnose: Fehlercodes, Live-Daten und Prüfpläne aus gemeinsam gepflegtem Wissen, für Werkstatt, Mensch und KI.
 
 Ein JHMOD-Modul für ABI 4 (`abi` in `jhmod.json`, dieselbe Zahl wie in `src/lib.rs`), gebaut mit der Crate
