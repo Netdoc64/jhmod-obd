@@ -4,9 +4,11 @@
   "repo": "Netdoc64/jhmod-obd",
   "waehrung": "USD",
   "basis": "Listenpreise",
-  "summe": 1.51,
-  "prs": 0,
-  "jePr": {},
+  "summe": 3.14,
+  "prs": 1,
+  "jePr": {
+    "2": 1.62
+  },
   "ohnePr": 1.51,
-  "stand": "2026-12-22T11:10:08.811Z"
+  "stand": "2026-12-22T11:34:17.665Z"
 }
